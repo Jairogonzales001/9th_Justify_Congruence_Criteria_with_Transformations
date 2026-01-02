@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justify Congruence Criteria with Transformations</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Print Worksheet Section -->
+    <div class="print-worksheet">
+        <div class="worksheet-header">
+            <h1>Justify Congruence Criteria with Transformations</h1>
+            <p class="worksheet-subtitle">Connecting Congruence Theorems to Rigid Transformations</p>
+            <div class="worksheet-info">
+                <span>Name: _______________________</span>
+                <span>Date: _____________</span>
+                <span>Period: _______</span>
+            </div>
+            <div class="worksheet-standard">Standard: MA.912.GR.2.7</div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Key Concepts</h2>
+            <div class="worksheet-concept-box">
+                <p><strong>Rigid Transformations:</strong> Translations, Rotations, Reflections (preserve size and shape)</p>
+                <p><strong>Congruent Figures:</strong> Can be mapped onto each other using rigid transformations</p>
+                <p><strong>SSS:</strong> Three pairs of congruent sides → Congruent triangles</p>
+                <p><strong>SAS:</strong> Two sides and included angle congruent → Congruent triangles</p>
+                <p><strong>ASA:</strong> Two angles and included side congruent → Congruent triangles</p>
+                <p><strong>AAS:</strong> Two angles and non-included side congruent → Congruent triangles</p>
+                <p><strong>AAA:</strong> Three angles congruent → NOT sufficient (only proves similarity!)</p>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part A: Identifying Congruence Criteria</h2>
+            <p class="worksheet-instructions">Which congruence criterion applies? Write SSS, SAS, ASA, AAS, or NONE.</p>
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">1.</span>
+                    <span>Three pairs of equal sides</span>
+                    <span class="answer-blank">_______</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">2.</span>
+                    <span>Two sides and the angle between them are equal</span>
+                    <span class="answer-blank">_______</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">3.</span>
+                    <span>Three pairs of equal angles only</span>
+                    <span class="answer-blank">_______</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part B: Transformation Justification</h2>
+            <p class="worksheet-instructions">Explain how rigid transformations justify each criterion.</p>
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">4.</span>
+                    <span>Why does SSS guarantee congruence?</span>
+                    <div class="answer-lines">_______________________________________________</div>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">5.</span>
+                    <span>Why does AAA NOT guarantee congruence?</span>
+                    <div class="answer-lines">_______________________________________________</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part C: Apply Your Knowledge</h2>
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">6-10.</span>
+                    <span>Mixed practice problems on congruence criteria</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Interactive Content -->
+    <div class="container no-print">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Justify Congruence Criteria with Transformations</h1>
+                <div class="standards-box">
+                    <span class="standard-tag">MA.912.GR.2.7</span>
+                </div>
+            </div>
+            <button class="worksheet-btn" onclick="printWorksheet()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9V2h12v7"></path>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                Print Worksheet
+            </button>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0%</div>
+            <div class="phase-indicators">
+                <div class="phase-dot active" data-phase="1">1</div>
+                <div class="phase-dot" data-phase="2">2</div>
+                <div class="phase-dot" data-phase="3">3</div>
+                <div class="phase-dot" data-phase="4">4</div>
+                <div class="phase-dot" data-phase="5">5</div>
+            </div>
+        </div>
+
+        <!-- Phase 1: Introduction -->
+        <div class="content-card active" id="phase1">
+            <div class="phase-header">
+                <span class="phase-number">Phase 1</span>
+                <h2>Congruence and Rigid Transformations</h2>
+            </div>
+
+            <div class="intro-content">
+                <div class="concept-highlight">
+                    <div class="concept-icon">
+                        <svg viewBox="0 0 120 100" width="120" height="90">
+                            <!-- Two congruent triangles -->
+                            <polygon points="15,70 45,20 75,70" fill="none" stroke="#4f46e5" stroke-width="2"/>
+                            <polygon points="45,70 75,20 105,70" fill="none" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4"/>
+                            <!-- Arrow showing transformation -->
+                            <path d="M50,45 C60,35 70,35 80,45" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrowhead)"/>
+                            <text x="65" y="30" font-size="8" fill="#10b981">transform</text>
+                        </svg>
+                    </div>
+                    <div class="concept-text">
+                        <h3>Congruence Through Transformations</h3>
+                        <p>Two figures are <strong>congruent</strong> if one can be mapped onto the other using <strong>rigid transformations</strong> (translations, rotations, reflections).</p>
+                    </div>
+                </div>
+
+                <div class="learning-objectives">
+                    <h3>Today's Learning Objectives</h3>
+                    <ul>
+                        <li>Explain triangle congruence criteria using rigid transformations</li>
+                        <li>Connect SSS, SAS, ASA, AAS criteria to transformation definitions</li>
+                        <li>Justify why certain combinations (like AAA) do not guarantee congruence</li>
+                        <li>Use transformation perspective to understand congruence theorems</li>
+                    </ul>
+                </div>
+
+                <div class="key-concepts">
+                    <h3>Congruence Criteria</h3>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <div class="criteria-box sss">
+                                <span class="criteria-label">SSS</span>
+                                <span class="criteria-desc">Side-Side-Side</span>
+                            </div>
+                        </div>
+                        <div class="concept-info">
+                            <h4>SSS (Side-Side-Side)</h4>
+                            <p>If three sides of one triangle equal three sides of another, the triangles are congruent.</p>
+                            <p class="example">The sides completely determine the triangle's shape!</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <div class="criteria-box sas">
+                                <span class="criteria-label">SAS</span>
+                                <span class="criteria-desc">Side-Angle-Side</span>
+                            </div>
+                        </div>
+                        <div class="concept-info">
+                            <h4>SAS (Side-Angle-Side)</h4>
+                            <p>Two sides and the <strong>included angle</strong> (angle between them) determine congruence.</p>
+                            <p class="example">The angle must be BETWEEN the two sides!</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <div class="criteria-box asa">
+                                <span class="criteria-label">ASA</span>
+                                <span class="criteria-desc">Angle-Side-Angle</span>
+                            </div>
+                        </div>
+                        <div class="concept-info">
+                            <h4>ASA (Angle-Side-Angle)</h4>
+                            <p>Two angles and the <strong>included side</strong> (side between them) determine congruence.</p>
+                            <p class="example">The side must be BETWEEN the two angles!</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <div class="criteria-box aas">
+                                <span class="criteria-label">AAS</span>
+                                <span class="criteria-desc">Angle-Angle-Side</span>
+                            </div>
+                        </div>
+                        <div class="concept-info">
+                            <h4>AAS (Angle-Angle-Side)</h4>
+                            <p>Two angles and a <strong>non-included side</strong> determine congruence.</p>
+                            <p class="example">Works because the third angle is determined by the other two!</p>
+                        </div>
+                    </div>
+
+                    <div class="formula-highlight warning">
+                        <h4>AAA Does NOT Work!</h4>
+                        <div class="formula-box">Three equal angles only prove SIMILARITY, not congruence</div>
+                        <p class="formula-note">Triangles can have the same angles but different sizes (one could be a scaled version).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" disabled>Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()">Continue to Video</button>
+            </div>
+        </div>
+
+        <!-- Phase 2: Video -->
+        <div class="content-card" id="phase2">
+            <div class="phase-header">
+                <span class="phase-number">Phase 2</span>
+                <h2>Video Lesson</h2>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/jWHOF6cFbpw"
+                    title="Congruence Criteria and Transformations"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-notes">
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li>Rigid transformations preserve distances and angles</li>
+                    <li>SSS, SAS, ASA, AAS all guarantee a unique triangle</li>
+                    <li>AAA only guarantees similar triangles (same shape, possibly different size)</li>
+                    <li>Congruence means one figure can be transformed exactly onto another</li>
+                </ul>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()">Continue to Practice</button>
+            </div>
+        </div>
+
+        <!-- Phase 3: Guided Practice -->
+        <div class="content-card" id="phase3">
+            <div class="phase-header">
+                <span class="phase-number">Phase 3</span>
+                <h2>Guided Practice</h2>
+            </div>
+
+            <p class="phase-description">Work through these exercises step by step. Complete all 4 exercises to continue.</p>
+
+            <!-- Exercise 1: SSS Justification -->
+            <div class="exercise-container" id="exercise1">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 1</span>
+                    <h3>Understanding SSS</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="relation-display">
+                        <svg viewBox="0 0 200 100" width="200" height="100" class="triangle-svg">
+                            <polygon points="20,80 100,20 180,80" fill="none" stroke="#4f46e5" stroke-width="2"/>
+                            <text x="55" y="60" font-size="10" fill="#4f46e5">a</text>
+                            <text x="140" y="60" font-size="10" fill="#4f46e5">b</text>
+                            <text x="100" y="95" font-size="10" fill="#4f46e5">c</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>If we know all three side lengths (a, b, c), can we create a different triangle with those same lengths?</p>
+                        <p class="hint">Think: Do three side lengths determine exactly one triangle shape?</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex1-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>If you have three fixed side lengths, how many different triangle shapes can you make?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep1Ex1('a')">Only one shape (unique triangle)</button>
+                            <button class="choice-btn" onclick="checkStep1Ex1('b')">Many different shapes</button>
+                        </div>
+                        <span class="result-badge" id="ex1-result1"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>Since three sides determine a unique triangle, can we use rigid transformations to map one SSS triangle onto another with the same sides?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep2Ex1('yes')">Yes, they can be mapped perfectly</button>
+                            <button class="choice-btn" onclick="checkStep2Ex1('no')">No, they might be different</button>
+                        </div>
+                        <span class="result-badge" id="ex1-result2"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>SSS works because three sides determine a unique triangle - we can always find a rigid transformation to map one onto the other!</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(1)">Continue to Exercise 2</button>
+                </div>
+            </div>
+
+            <!-- Exercise 2: SAS Justification -->
+            <div class="exercise-container" id="exercise2" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 2</span>
+                    <h3>Understanding SAS</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="relation-display">
+                        <svg viewBox="0 0 200 100" width="200" height="100" class="triangle-svg">
+                            <polygon points="20,80 100,20 180,80" fill="none" stroke="#4f46e5" stroke-width="2"/>
+                            <text x="55" y="60" font-size="10" fill="#4f46e5">a</text>
+                            <text x="140" y="60" font-size="10" fill="#4f46e5">b</text>
+                            <path d="M95,30 A10,10 0 0,1 105,30" fill="none" stroke="#10b981" stroke-width="2"/>
+                            <text x="100" y="45" font-size="8" fill="#10b981">C</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>Two triangles have sides a and b equal, and the angle C between them is equal.</p>
+                        <p class="hint">The angle MUST be the included angle (between the two sides).</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex2-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>If two sides and the angle between them are fixed, is the third side determined?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep1Ex2('a')">Yes, the third side is determined</button>
+                            <button class="choice-btn" onclick="checkStep1Ex2('b')">No, many third sides are possible</button>
+                        </div>
+                        <span class="result-badge" id="ex2-result1"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>Since two sides and the included angle determine the triangle, are SAS triangles congruent?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep2Ex2('yes')">Yes, SAS guarantees congruence</button>
+                            <button class="choice-btn" onclick="checkStep2Ex2('no')">No, they could be different</button>
+                        </div>
+                        <span class="result-badge" id="ex2-result2"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>SAS works! Two sides and the included angle lock the triangle into one unique shape.</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(2)">Continue to Exercise 3</button>
+                </div>
+            </div>
+
+            <!-- Exercise 3: ASA Justification -->
+            <div class="exercise-container" id="exercise3" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 3</span>
+                    <h3>Understanding ASA</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="relation-display">
+                        <svg viewBox="0 0 200 100" width="200" height="100" class="triangle-svg">
+                            <polygon points="20,80 100,20 180,80" fill="none" stroke="#4f46e5" stroke-width="2"/>
+                            <path d="M30,75 A15,15 0 0,1 35,65" fill="none" stroke="#10b981" stroke-width="2"/>
+                            <path d="M170,75 A15,15 0 0,0 165,65" fill="none" stroke="#10b981" stroke-width="2"/>
+                            <text x="100" y="95" font-size="10" fill="#4f46e5">c</text>
+                            <text x="40" y="75" font-size="8" fill="#10b981">A</text>
+                            <text x="155" y="75" font-size="8" fill="#10b981">B</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>Two angles (A and B) and the side between them (c) are equal.</p>
+                        <p class="hint">Two angles determine the third (angles sum to 180°).</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex3-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>If we know two angles of a triangle, what do we know about the third angle?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep1Ex3('a')">The third angle is determined (180° - A - B)</button>
+                            <button class="choice-btn" onclick="checkStep1Ex3('b')">The third angle could be anything</button>
+                        </div>
+                        <span class="result-badge" id="ex3-result1"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>With all three angles known and one side fixed, is the triangle completely determined?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep2Ex3('yes')">Yes, ASA determines a unique triangle</button>
+                            <button class="choice-btn" onclick="checkStep2Ex3('no')">No, multiple triangles possible</button>
+                        </div>
+                        <span class="result-badge" id="ex3-result2"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>ASA works! The side length sets the scale, and angles set the shape.</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(3)">Continue to Exercise 4</button>
+                </div>
+            </div>
+
+            <!-- Exercise 4: AAA Does NOT Work -->
+            <div class="exercise-container" id="exercise4" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 4</span>
+                    <h3>Why AAA Fails</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="relation-display">
+                        <svg viewBox="0 0 200 100" width="200" height="100" class="triangle-svg">
+                            <!-- Small triangle -->
+                            <polygon points="30,70 60,30 90,70" fill="none" stroke="#4f46e5" stroke-width="2"/>
+                            <!-- Large triangle (same angles) -->
+                            <polygon points="100,80 145,20 190,80" fill="none" stroke="#ef4444" stroke-width="2"/>
+                            <text x="60" y="85" font-size="8" fill="#4f46e5">small</text>
+                            <text x="145" y="95" font-size="8" fill="#ef4444">large</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>Both triangles have the SAME three angles. Are they congruent?</p>
+                        <p class="hint">Look at the sizes - can triangles have equal angles but different sizes?</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex4-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>If two triangles have all three angles equal but different side lengths, are they the same size?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep1Ex4('a')">Yes, same angles means same size</button>
+                            <button class="choice-btn" onclick="checkStep1Ex4('b')">No, one could be a larger/smaller version</button>
+                        </div>
+                        <span class="result-badge" id="ex4-result1"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>Can you use only rigid transformations (no scaling) to map a small triangle onto a larger one with the same angles?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep2Ex4('yes')">Yes, rigid transformations work</button>
+                            <button class="choice-btn" onclick="checkStep2Ex4('no')">No, you would need to scale it</button>
+                        </div>
+                        <span class="result-badge" id="ex4-result2"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>AAA only proves SIMILARITY (same shape), not CONGRUENCE (same size). You can't use rigid transformations to map different-sized triangles!</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(4)">Continue to Independent Practice</button>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()" id="phase3Next" disabled>Continue</button>
+            </div>
+        </div>
+
+        <!-- Phase 4: Independent Practice -->
+        <div class="content-card" id="phase4">
+            <div class="phase-header">
+                <span class="phase-number">Phase 4</span>
+                <h2>Independent Practice</h2>
+            </div>
+
+            <p class="phase-description">Answer each question. Score: <span id="independentScore">0</span>/10</p>
+
+            <div class="independent-grid">
+                <div class="independent-problem">
+                    <span class="problem-number">1</span>
+                    <div class="problem-content">
+                        <p>Which criterion: Three pairs of equal sides?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(1, 'sss')">SSS</button>
+                            <button class="choice-btn small" onclick="checkIndependent(1, 'sas')">SAS</button>
+                            <button class="choice-btn small" onclick="checkIndependent(1, 'asa')">ASA</button>
+                            <span class="result-icon" id="ind1-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">2</span>
+                    <div class="problem-content">
+                        <p>Which criterion: Two sides and the included angle?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(2, 'sss')">SSS</button>
+                            <button class="choice-btn small" onclick="checkIndependent(2, 'sas')">SAS</button>
+                            <button class="choice-btn small" onclick="checkIndependent(2, 'aas')">AAS</button>
+                            <span class="result-icon" id="ind2-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">3</span>
+                    <div class="problem-content">
+                        <p>Does AAA guarantee congruence?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(3, 'yes')">Yes</button>
+                            <button class="choice-btn small" onclick="checkIndependent(3, 'no')">No</button>
+                            <span class="result-icon" id="ind3-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">4</span>
+                    <div class="problem-content">
+                        <p>Two angles and the side between them is which criterion?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(4, 'sas')">SAS</button>
+                            <button class="choice-btn small" onclick="checkIndependent(4, 'asa')">ASA</button>
+                            <button class="choice-btn small" onclick="checkIndependent(4, 'aas')">AAS</button>
+                            <span class="result-icon" id="ind4-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">5</span>
+                    <div class="problem-content">
+                        <p>Rigid transformations preserve:</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(5, 'a')">Size only</button>
+                            <button class="choice-btn small" onclick="checkIndependent(5, 'b')">Size AND shape</button>
+                            <span class="result-icon" id="ind5-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">6</span>
+                    <div class="problem-content">
+                        <p>AAA proves triangles are:</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(6, 'a')">Congruent</button>
+                            <button class="choice-btn small" onclick="checkIndependent(6, 'b')">Similar</button>
+                            <span class="result-icon" id="ind6-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">7</span>
+                    <div class="problem-content">
+                        <p>In SAS, the angle must be:</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(7, 'a')">Between the two sides</button>
+                            <button class="choice-btn small" onclick="checkIndependent(7, 'b')">Any angle</button>
+                            <span class="result-icon" id="ind7-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">8</span>
+                    <div class="problem-content">
+                        <p>Two angles and a non-included side is:</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(8, 'asa')">ASA</button>
+                            <button class="choice-btn small" onclick="checkIndependent(8, 'aas')">AAS</button>
+                            <span class="result-icon" id="ind8-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">9</span>
+                    <div class="problem-content">
+                        <p>Congruent figures can be mapped using:</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(9, 'a')">Rigid transformations</button>
+                            <button class="choice-btn small" onclick="checkIndependent(9, 'b')">Scaling</button>
+                            <span class="result-icon" id="ind9-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">10</span>
+                    <div class="problem-content">
+                        <p>Does SSS guarantee congruence?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(10, 'yes')">Yes</button>
+                            <button class="choice-btn small" onclick="checkIndependent(10, 'no')">No</button>
+                            <span class="result-icon" id="ind10-result"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="final-score" id="finalScore" style="display: none;">
+                <h3>Practice Complete!</h3>
+                <p>Your Score: <span id="finalScoreNumber"></span></p>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()" id="phase4Next" disabled>Complete Lesson</button>
+            </div>
+        </div>
+
+        <!-- Phase 5: Completion -->
+        <div class="content-card" id="phase5">
+            <div class="phase-header">
+                <span class="phase-number">Phase 5</span>
+                <h2>Lesson Complete!</h2>
+            </div>
+
+            <div class="completion-content">
+                <div class="completion-icon">
+                    <svg viewBox="0 0 100 100" width="100" height="100">
+                        <circle cx="50" cy="50" r="45" fill="#4f46e5" opacity="0.2"/>
+                        <polygon points="30,70 50,30 70,70" fill="none" stroke="#4f46e5" stroke-width="3"/>
+                        <polygon points="35,65 50,35 65,65" fill="none" stroke="#4f46e5" stroke-width="2" stroke-dasharray="3"/>
+                        <path d="M35,75 L45,85 L70,55" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <h3>Congratulations!</h3>
+                <p>You've completed Justify Congruence Criteria with Transformations!</p>
+
+                <div class="summary-box">
+                    <h4>What You Learned:</h4>
+                    <ul>
+                        <li>SSS, SAS, ASA, AAS all guarantee triangle congruence</li>
+                        <li>AAA only proves similarity, NOT congruence</li>
+                        <li>Congruent figures can be mapped using rigid transformations</li>
+                        <li>Rigid transformations preserve both size and shape</li>
+                    </ul>
+                </div>
+
+                <div class="score-summary">
+                    <h4>Your Results</h4>
+                    <div class="score-details">
+                        <div class="score-item">
+                            <span class="score-label">Guided Practice</span>
+                            <span class="score-value">4/4</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Independent Practice</span>
+                            <span class="score-value" id="finalIndScore">0/10</span>
+                        </div>
+                        <div class="score-item total">
+                            <span class="score-label">Overall Score</span>
+                            <span class="score-value" id="overallScore">4/14</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="print-summary">
+                    <p><strong>Standard:</strong> MA.912.GR.2.7</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="printResults()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9V2h12v7"></path>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Print Results
+                    </button>
+                    <button class="action-btn secondary" onclick="restartLesson()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                        Restart Lesson
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Results Section -->
+    <div class="print-results">
+        <div class="results-header">
+            <h1>Justify Congruence Criteria with Transformations</h1>
+            <p>Student Results</p>
+            <div class="results-info">
+                <span>Name: _______________________</span>
+                <span>Date: _____________</span>
+            </div>
+            <div class="results-standard">Standard: MA.912.GR.2.7</div>
+        </div>
+
+        <div class="results-section">
+            <h2>Guided Practice: 4/4</h2>
+            <p class="results-note">All guided exercises completed successfully.</p>
+        </div>
+
+        <div class="results-section">
+            <h2>Independent Practice Results</h2>
+            <div id="printIndependentResults"></div>
+        </div>
+
+        <div class="results-final">
+            <h2>Final Score: <span id="printFinalScore"></span></h2>
+            <p>Percentage: <span id="printPercentage"></span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
